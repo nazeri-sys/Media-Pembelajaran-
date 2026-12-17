@@ -1,0 +1,500 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Belajar Pythagoras - EF (3 Pertemuan)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F4F6F8; /* Latar tenang ramah sensorik */
+            color: #1E293B;
+        }
+        .map-grid {
+            background-image:
+                linear-gradient(to right, #E2E8F0 1px, transparent 1px),
+                linear-gradient(to bottom, #E2E8F0 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+        .tab-active {
+            background-color: #1E293B;
+            color: #FFFFFF;
+            border-color: #1E293B;
+        }
+        .tab-inactive {
+            background-color: #FFFFFF;
+            color: #475569;
+            border-color: #CBD5E1;
+        }
+    </style>
+</head>
+<body class="min-h-screen p-3 sm:p-6 flex flex-col items-center">
+
+    <div class="w-full max-w-5xl bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        
+        <!-- Header & Jadwal Visual Pertemuan -->
+        <header class="bg-slate-800 text-white p-5 sm:p-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Portal Belajar Pythagoras: EF</h1>
+                    <p class="text-slate-300 text-xs sm:text-sm mt-1">Media Visual 3 Pertemuan — Bahasa Formal, Tanpa Suara, dan Langkah Terprediksi.</p>
+                </div>
+                <!-- Pengingat Warna Konsisten -->
+                <div class="flex flex-wrap gap-3 text-xs bg-slate-700/80 px-3 py-2 rounded-lg border border-slate-600">
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-blue-500 inline-block"></span> Alas (a)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-emerald-500 inline-block"></span> Tegak (b)</span>
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-amber-500 inline-block"></span> Hipotenusa (c)</span>
+                </div>
+            </div>
+
+            <!-- Navigasi 3 Pertemuan (Jadwal Visual) -->
+            <nav class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-5" aria-label="Pilih Pertemuan">
+                <button onclick="switchMeeting(1)" id="tab-1" class="tab-active px-4 py-2.5 rounded-xl border text-left text-xs sm:text-sm font-medium transition">
+                    <div class="font-bold">Pertemuan 1</div>
+                    <div class="opacity-85 text-[11px]">Mengenali Sisi &amp; Persegi Satuan</div>
+                </button>
+                <button onclick="switchMeeting(2)" id="tab-2" class="tab-inactive px-4 py-2.5 rounded-xl border text-left text-xs sm:text-sm font-medium transition hover:bg-slate-50">
+                    <div class="font-bold">Pertemuan 2</div>
+                    <div class="opacity-85 text-[11px]">Masalah Tangga Bersandar</div>
+                </button>
+                <button onclick="switchMeeting(3)" id="tab-3" class="tab-inactive px-4 py-2.5 rounded-xl border text-left text-xs sm:text-sm font-medium transition hover:bg-slate-50">
+                    <div class="font-bold">Pertemuan 3</div>
+                    <div class="opacity-85 text-[11px]">Peta Koordinat &amp; 3 Stasiun</div>
+                </button>
+            </nav>
+        </header>
+
+        <!-- Konten Utama -->
+        <main class="p-4 sm:p-6">
+
+            <!-- ==========================================
+                 PERTEMUAN 1: MENGENALI SISI & PERSEGI SATUAN
+                 ========================================== -->
+            <section id="meeting-1" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-7 flex flex-col gap-3">
+                    <h2 class="text-base font-semibold text-slate-800">Peta Jalur 3-4-5 dengan Bukti Persegi Satuan</h2>
+                    <div class="bg-slate-50 border border-slate-300 rounded-xl p-3 flex items-center justify-center">
+                        <svg viewBox="0 0 360 280" class="w-full max-w-md h-auto">
+                            <!-- Persegi a = 3 (9 kotak) -->
+                            <g id="sq-a" opacity="0.2" class="transition-opacity duration-300">
+                                <rect x="120" y="160" width="75" height="75" fill="#3B82F6" stroke="#1D4ED8" stroke-width="2"/>
+                                <text x="157.5" y="203" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="bold">9</text>
+                            </g>
+                            <!-- Persegi b = 4 (16 kotak) -->
+                            <g id="sq-b" opacity="0.2" class="transition-opacity duration-300">
+                                <rect x="195" y="60" width="100" height="100" fill="#10B981" stroke="#047857" stroke-width="2"/>
+                                <text x="245" y="115" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="bold">16</text>
+                            </g>
+                            <!-- Persegi c = 5 (25 kotak) -->
+                            <g id="sq-c" opacity="0.2" class="transition-opacity duration-300">
+                                <polygon points="120,160 195,60 95,-15 20,85" fill="#F59E0B" stroke="#B45309" stroke-width="2" transform="translate(0, 15)"/>
+                                <text x="108" y="88" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="bold">25</text>
+                            </g>
+
+                            <!-- Segitiga Utama -->
+                            <polygon points="120,160 195,160 195,60" fill="rgba(30,41,59,0.06)"/>
+                            <!-- Sudut Siku-siku -->
+                            <path d="M 183,160 L 183,148 L 195,148" fill="none" stroke="#1E293B" stroke-width="2"/>
+                            <!-- Garis Sisi -->
+                            <line x1="120" y1="160" x2="195" y2="160" stroke="#2563EB" stroke-width="5"/>
+                            <line x1="195" y1="160" x2="195" y2="60" stroke="#059669" stroke-width="5"/>
+                            <line x1="120" y1="160" x2="195" y2="60" stroke="#D97706" stroke-width="5"/>
+
+                            <!-- Label -->
+                            <text x="157" y="178" text-anchor="middle" fill="#1D4ED8" font-size="12" font-weight="bold">a = 3</text>
+                            <text x="215" y="114" text-anchor="start" fill="#047857" font-size="12" font-weight="bold">b = 4</text>
+                            <text x="142" y="102" text-anchor="end" fill="#B45309" font-size="12" font-weight="bold">c = 5</text>
+                        </svg>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="toggleSquare('sq-a')" class="px-3 py-2 text-xs font-medium rounded-lg border border-blue-300 bg-blue-50 text-blue-800 hover:bg-blue-100">Tampilkan a² = 9</button>
+                        <button onclick="toggleSquare('sq-b')" class="px-3 py-2 text-xs font-medium rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100">Tampilkan b² = 16</button>
+                        <button onclick="toggleSquare('sq-c')" class="px-3 py-2 text-xs font-medium rounded-lg border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100">Tampilkan c² = 25</button>
+                    <div class="bg-white border border-slate-200 rounded-xl p-4 text-xs text-slate-700 leading-relaxed space-y-3">
+                        <div>
+                            <div class="font-bold text-slate-800 mb-1">1. Cara Menentukan Sisi Segitiga Siku-Siku:</div>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li>Cari tanda kotak sudut siku-siku (<strong>90°</strong>).</li>
+                                <li>Sisi tepat di depan sudut 90° selalu disebut <strong>Hipotenusa (c)</strong> — ini adalah sisi terpanjang.</li>
+                                <li>Dua sisi yang mengapit sudut 90° adalah <strong>Alas (a)</strong> dan <strong>Sisi Tegak (b)</strong>.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="font-bold text-slate-800 mb-1">2. Tiga Rumus Tetap Pythagoras:</div>
+                            <div class="grid grid-cols-1 gap-1.5 font-mono text-xs bg-slate-50 p-2.5 rounded border border-slate-200">
+                                <div><span class="text-amber-700 font-bold">Mencari c:</span> c = √(a² + b²)</div>
+                                <div><span class="text-emerald-700 font-bold">Mencari b:</span> b = √(c² − a²)</div>
+                                <div><span class="text-blue-700 font-bold">Mencari a:</span> a = √(c² − b²)</div>
+                            </div>
+                        </div>
+                        <div class="pt-2 border-t border-slate-100 space-y-2">
+                            <div class="font-bold text-slate-800">Contoh Soal &amp; Pembahasan Pertemuan 1:</div>
+                            <div class="bg-slate-50 p-2.5 rounded border border-slate-200">
+                                <strong>Contoh 1.1 (Mencari c):</strong> Diketahui a = 3 cm dan b = 4 cm.<br>
+                                c = √(3² + 4²) = √(9 + 16) = √25 = <strong>5 cm</strong>.
+                            </div>
+                            <div class="bg-slate-50 p-2.5 rounded border border-slate-200">
+                                <strong>Contoh 1.2 (Mencari c):</strong> Diketahui a = 9 cm dan b = 12 cm.<br>
+                                c = √(9² + 12²) = √(81 + 144) = √225 = <strong>15 cm</strong>.
+                            </div>
+                            <div class="bg-slate-50 p-2.5 rounded border border-slate-200">
+                                <strong>Contoh 1.3 (Mencari b):</strong> Diketahui a = 8 cm dan c = 17 cm.<br>
+                                b = √(17² − 8²) = √(289 − 64) = √225 = <strong>15 cm</strong>.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 PERTEMUAN 2: MASALAH TANGGA BERSANDAR
+                 ========================================== -->
+            <section id="meeting-2" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-6 flex flex-col gap-3">
+                    <div class="flex items-center justify-between">
+                        <h2 class="text-base font-semibold text-slate-800">Simulasi Tangga &amp; Dinding</h2>
+                        <button onclick="toggleLadderGuide()" id="btn-ladder-guide" class="text-xs px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 font-medium">
+                            Sembunyikan Garis Segitiga
+                        </button>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-300 rounded-xl p-4 flex items-center justify-center">
+                        <svg viewBox="0 0 320 260" class="w-full max-w-sm h-auto">
+                            <!-- Dinding -->
+                            <rect x="220" y="30" width="24" height="190" fill="#CBD5E1" stroke="#64748B" stroke-width="1.5"/>
+                            <text x="252" y="130" fill="#334155" font-size="11" font-weight="600">Dinding</text>
+                            <!-- Lantai -->
+                            <line x1="30" y1="220" x2="290" y2="220" stroke="#475569" stroke-width="4"/>
+                            <text x="145" y="242" text-anchor="middle" fill="#334155" font-size="11" font-weight="600">Lantai (a = 9 m)</text>
+
+                            <!-- Layer Garis Bantu Segitiga -->
+                            <g id="ladder-guide">
+                                <path d="M 205,220 L 205,205 L 220,205" fill="none" stroke="#1E293B" stroke-width="2"/>
+                                <line x1="100" y1="220" x2="220" y2="220" stroke="#2563EB" stroke-width="5"/>
+                                <line x1="220" y1="220" x2="220" y2="60" stroke="#059669" stroke-width="5"/>
+                                <text x="210" y="140" text-anchor="end" fill="#047857" font-size="12" font-weight="bold">b = ? m</text>
+                            </g>
+
+                            <!-- Tangga (Hipotenusa) -->
+                            <line x1="100" y1="220" x2="220" y2="60" stroke="#D97706" stroke-width="6" stroke-linecap="round"/>
+                            <text x="140" y="128" text-anchor="end" fill="#B45309" font-size="12" font-weight="bold">Tangga (c = 15 m)</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 flex flex-col gap-4">
+                    <!-- Kartu 4 Langkah -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+                        <div>
+                            <h3 class="text-sm font-bold text-slate-800 mb-2">Kartu 4 Langkah (Rutinitas EF)</h3>
+                            <ol class="text-xs text-slate-700 space-y-1.5 list-decimal list-inside">
+                                <li><strong>Gambar:</strong> Buat sketsa segitiga siku-siku dari cerita.</li>
+                                <li><strong>Tandai:</strong> Beri kotak sudut 90° di pertemuan dinding dan lantai.</li>
+                                <li><strong>Tulis:</strong> Tangga = <strong>c (15 m)</strong>, Jarak lantai = <strong>a (9 m)</strong>, Tinggi dinding = <strong>b (?)</strong>.</li>
+                                <li><strong>Hitung &amp; Simpulkan:</strong> Cari nilai <strong>b</strong> menggunakan rumus b² = c² − a².</li>
+                            </ol>
+                        </div>
+
+                        <!-- Tabel Penerjemah Kata Kunci Eksplisit -->
+                        <div class="pt-2 border-t border-slate-200">
+                            <div class="text-xs font-bold text-slate-800 mb-1.5">Tabel Terjemahan Kata Kunci:</div>
+                            <table class="w-full text-[11px] border-collapse bg-white rounded-lg overflow-hidden border border-slate-200">
+                                <thead class="bg-slate-100 text-slate-700">
+                                    <tr>
+                                        <th class="px-2 py-1.5 text-left border-b border-slate-200">Kata dalam Soal</th>
+                                        <th class="px-2 py-1.5 text-left border-b border-slate-200">Arti Geometri</th>
+                                        <th class="px-2 py-1.5 text-center border-b border-slate-200">Simbol</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="text-slate-600">
+                                    <tr class="border-b border-slate-100">
+                                        <td class="px-2 py-1">Jarak kaki tangga ke dinding</td>
+                                        <td class="px-2 py-1">Sisi Mendatar (Alas)</td>
+                                        <td class="px-2 py-1 text-center font-bold text-blue-700">a</td>
+                                    </tr>
+                                    <tr class="border-b border-slate-100">
+                                        <td class="px-2 py-1">Tinggi dinding / tembok</td>
+                                        <td class="px-2 py-1">Sisi Tegak</td>
+                                        <td class="px-2 py-1 text-center font-bold text-emerald-700">b</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-2 py-1">Panjang tangga (bersandar)</td>
+                                        <td class="px-2 py-1">Hipotenusa (Miring)</td>
+                                        <td class="px-2 py-1 text-center font-bold text-amber-700">c</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border border-slate-200 rounded-xl p-4">
+                        <div class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-2.5 mb-3 space-y-2 leading-relaxed">
+                            <div>
+                                <span class="font-bold text-slate-800">Contoh 2.1 (Mencari Tinggi Dinding b):</span><br>
+                                <span class="font-mono">Tangga c = 15 m, Lantai a = 9 m → b = √(15² − 9²) = √(225 − 81) = √144 = <strong>12 meter</strong></span>
+                            </div>
+                            <div class="pt-1.5 border-t border-slate-200">
+                                <span class="font-bold text-slate-800">Contoh 2.2 (Mencari Tinggi Tembok b):</span><br>
+                                <span class="font-mono">Tangga c = 20 m, Lantai a = 12 m → b = √(20² − 12²) = √(400 − 144) = √256 = <strong>16 meter</strong></span>
+                            </div>
+                        </div>
+                        <label for="m2-input" class="block text-xs font-medium text-slate-700 mb-2">
+                            Berapakah tinggi dinding (b) pada Contoh 2.1 (dalam meter)?
+                        </label>
+                        <div class="flex gap-2">
+                            <input type="number" id="m2-input" placeholder="Jawaban..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-500">
+                            <button onclick="checkM2()" class="px-4 py-2 bg-slate-800 text-white text-sm font-medium rounded-lg hover:bg-slate-700">Periksa</button>
+                        </div>
+                        <div id="m2-feedback" class="hidden mt-3 p-3 rounded-lg text-xs border"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 PERTEMUAN 3: PETA KOORDINAT & 3 STASIUN
+                 ========================================== -->
+            <section id="meeting-3" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-7 flex flex-col gap-3">
+                    <h2 class="text-base font-semibold text-slate-800">Stasiun Latihan: Jarak Dua Titik P(2,1) ke Q(8,9)</h2>
+                    <div class="bg-slate-50 border border-slate-300 rounded-xl overflow-hidden flex items-center justify-center p-2">
+                        <svg viewBox="0 0 320 260" class="w-full max-w-md h-auto map-grid bg-white border border-slate-200">
+                            <!-- Sumbu -->
+                            <line x1="32" y1="224" x2="288" y2="224" stroke="#64748B" stroke-width="2"/>
+                            <line x1="32" y1="224" x2="32" y2="16" stroke="#64748B" stroke-width="2"/>
+
+                            <!-- Garis bantu segitiga P(2,1) ke Q(8,9) (skala 24px/satuan secara visual) -->
+                            <!-- P: (64, 192), Siku: (208, 192), Q: (208, 32) -->
+                            <line x1="64" y1="192" x2="208" y2="192" stroke="#2563EB" stroke-width="4"/>
+                            <line x1="208" y1="192" x2="208" y2="32" stroke="#059669" stroke-width="4"/>
+                            <line x1="64" y1="192" x2="208" y2="32" stroke="#D97706" stroke-width="4" stroke-dasharray="6,4"/>
+
+                            <!-- Sudut siku-siku -->
+                            <path d="M 196,192 L 196,180 L 208,180" fill="none" stroke="#1E293B" stroke-width="2"/>
+
+                            <!-- Titik Stasiun -->
+                            <circle cx="64" cy="192" r="6" fill="#1E293B"/>
+                            <text x="64" y="212" text-anchor="middle" font-size="11" font-weight="bold" fill="#1E293B">P (2, 1)</text>
+
+                            <circle cx="208" cy="32" r="6" fill="#1E293B"/>
+                            <text x="218" y="36" text-anchor="start" font-size="11" font-weight="bold" fill="#1E293B">Q (8, 9)</text>
+
+                            <!-- Label Jarak -->
+                            <text x="136" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#1D4ED8">a = 6</text>
+                            <text x="218" y="114" text-anchor="start" font-size="11" font-weight="bold" fill="#047857">b = 8</text>
+                            <text x="122" y="102" text-anchor="end" font-size="11" font-weight="bold" fill="#B45309">c = ?</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 flex flex-col gap-4">
+                    <!-- Pewaktu Visual Tanpa Bunyi -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                    <!-- Pembahasan Eksplisit Koordinat & Pengukuran -->
+                    <div class="bg-white border border-slate-200 rounded-xl p-4 text-xs text-slate-700 space-y-2.5 leading-relaxed">
+                        <div class="font-bold text-slate-800">Contoh Soal &amp; Pembahasan Pertemuan 3:</div>
+                        <div class="bg-slate-50 p-2.5 rounded border border-slate-200">
+                            <strong>Contoh 3.1 — P(2, 1) ke Q(8, 9):</strong><br>
+                            • a = 8 − 2 = <strong class="text-blue-700">6</strong> | b = 9 − 1 = <strong class="text-emerald-700">8</strong><br>
+                            • c = √(6² + 8²) = √(36 + 64) = √100 = <strong class="text-amber-700">10 satuan</strong>
+                        </div>
+                        <div class="bg-slate-50 p-2.5 rounded border border-slate-200">
+                            <strong>Contoh 3.2 — R(1, 3) ke S(6, 15):</strong><br>
+                            • a = 6 − 1 = <strong class="text-blue-700">5</strong> | b = 15 − 3 = <strong class="text-emerald-700">12</strong><br>
+                            • c = √(5² + 12²) = √(25 + 144) = √169 = <strong class="text-amber-700">13 satuan</strong>
+                        </div>
+                        <div class="pt-2 border-t border-slate-100 text-[11px] text-slate-600">
+                            <strong>Catatan Stasiun 3 (Diagonal):</strong> Saat mengukur papan tulis/lantai, panjang = <strong>a</strong>, lebar = <strong>b</strong>, dan hasil ukur meteran miring = <strong>c</strong>. Bandingkan dengan hasil rumus √(a² + b²).
+                        </div>
+                    </div>
+
+                    <!-- Cek Jawaban Stasiun Latihan -->
+                    <div class="bg-white border border-slate-200 rounded-xl p-4">
+                        <label for="m3-input" class="block text-xs font-medium text-slate-700 mb-2">
+                            Hitung jarak lurus dari Stasiun P(2,1) ke Stasiun Q(8,9) dalam satuan:
+                        </label>
+                        <div class="flex gap-2">
+                            <input type="number" id="m3-input" placeholder="Jawaban..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-500">
+                            <button onclick="checkM3()" class="px-4 py-2 bg-slate-800 text-white text-sm font-medium rounded-lg hover:bg-slate-700">Periksa</button>
+                        </div>
+                        <div id="m3-feedback" class="hidden mt-3 p-3 rounded-lg text-xs border"></div>
+                    </div>
+
+                    <!-- Kartu Peran EF -->
+                    <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-900">
+                        <strong>Kartu Peran EF:</strong> Navigator Peta — Menentukan titik koordinat, menggambar segitiga siku-siku, dan menghitung dengan rumus.
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer: Kartu Refleksi Non-Verbal -->
+        <footer class="bg-slate-50 border-t border-slate-200 px-4 sm:px-6 py-4 flex flex-col sm:flex-row justify-between items-center gap-3">
+            <span class="text-xs font-medium text-slate-600">Refleksi Sesi (Pilih salah satu kartu):</span>
+            <div class="flex gap-2">
+                <button onclick="setReflection('paham')" class="px-3 py-1.5 rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-800 text-xs font-medium hover:bg-emerald-100">
+                    Saya paham dan siap lanjut
+                </button>
+                <button onclick="setReflection('bantuan')" class="px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 text-amber-800 text-xs font-medium hover:bg-amber-100">
+                    Saya perlu bantuan gambar
+                </button>
+            </div>
+            <span id="reflection-status" class="text-xs text-slate-500 font-medium"></span>
+        </footer>
+    </div>
+
+    <script>
+        // Berpindah antar Pertemuan 1, 2, dan 3
+        function switchMeeting(num) {
+            [1, 2, 3].forEach(i => {
+                const sec = document.getElementById(`meeting-${i}`);
+                const tab = document.getElementById(`tab-${i}`);
+                if (i === num) {
+                    sec.classList.remove('hidden');
+                    tab.className = 'tab-active px-4 py-2.5 rounded-xl border text-left text-xs sm:text-sm font-medium transition';
+                } else {
+                    sec.classList.add('hidden');
+                    tab.className = 'tab-inactive px-4 py-2.5 rounded-xl border text-left text-xs sm:text-sm font-medium transition hover:bg-slate-50';
+                }
+            });
+        }
+
+        // Pertemuan 1: Toggle Persegi Satuan
+        function toggleSquare(id) {
+            const el = document.getElementById(id);
+            el.style.opacity = (el.style.opacity === '1') ? '0.2' : '1';
+        }
+
+        function checkM1() {
+            const val = parseFloat(document.getElementById('m1-input').value);
+            const fb = document.getElementById('m1-feedback');
+            fb.classList.remove('hidden');
+            if (val === 15) {
+                fb.className = 'mt-3 p-3 rounded-lg text-xs border bg-emerald-50 border-emerald-300 text-emerald-900';
+                fb.innerHTML = '<strong>Benar.</strong> c² = 9² + 12² = 81 + 144 = 225, sehingga c = √225 = <strong>15</strong>.';
+            } else {
+                fb.className = 'mt-3 p-3 rounded-lg text-xs border bg-amber-50 border-amber-300 text-amber-900';
+                fb.innerHTML = 'Belum tepat. Hitung: 9² + 12² = 81 + 144 = 225. Kemudian tentukan nilai √225.';
+            }
+        }
+
+        // Pertemuan 2: Toggle Garis Bantu Tangga
+        let showLadderGuide = true;
+        function toggleLadderGuide() {
+            showLadderGuide = !showLadderGuide;
+            document.getElementById('ladder-guide').style.opacity = showLadderGuide ? '1' : '0';
+            document.getElementById('btn-ladder-guide').textContent = showLadderGuide ? 'Sembunyikan Garis Segitiga' : 'Tampilkan Garis Segitiga';
+        }
+
+        function checkM2() {
+            const val = parseFloat(document.getElementById('m2-input').value);
+            const fb = document.getElementById('m2-feedback');
+            fb.classList.remove('hidden');
+            if (val === 12) {
+                fb.className = 'mt-3 p-3 rounded-lg text-xs border bg-emerald-50 border-emerald-300 text-emerald-900';
+                fb.innerHTML = '<strong>Benar.</strong> b² = 15² − 9² = 225 − 81 = 144. Jadi, tinggi dinding adalah <strong>12 meter</strong>.';
+            } else {
+                fb.className = 'mt-3 p-3 rounded-lg text-xs border bg-amber-50 border-amber-300 text-amber-900';
+                fb.innerHTML = 'Belum tepat. Karena sisi miring (tangga) sudah diketahui, gunakan pengurangan: b² = 15² − 9² = 225 − 81.';
+            }
+        }
+
+        // Pertemuan 3: Cek Stasiun Latihan
+        function checkM3() {
+            const val = parseFloat(document.getElementById('m3-input').value);
+            const fb = document.getElementById('m3-feedback');
+            fb.classList.remove('hidden');
+            if (val === 10) {
+                fb.className = 'mt-3 p-3 rounded-lg text-xs border bg-emerald-50 border-emerald-300 text-emerald-900';
+                fb.innerHTML = '<strong>Benar.</strong> Selisih x adalah 6 satuan, selisih y adalah 8 satuan. Maka c = √(6² + 8²) = <strong>10 satuan</strong>.';
+            } else {
+                fb.className = 'mt-3 p-3 rounded-lg text-xs border bg-amber-50 border-amber-300 text-amber-900';
+                fb.innerHTML = 'Belum tepat. Gunakan jarak mendatar a = 6 dan jarak tegak b = 8 pada rumus c² = a² + b².';
+            }
+        }
+
+        // Pertemuan 2: Toggle Garis Bantu Tangga
+        let showLadderGuide = true;
+        function toggleLadderGuide() {
+            showLadderGuide = !showLadderGuide;
+            document.getElementById('ladder-guide').style.opacity = showLadderGuide ? '1' : '0';
+            document.getElementById('btn-ladder-guide').textContent = showLadderGuide ? 'Sembunyikan Garis Segitiga' : 'Tampilkan Garis Segitiga';
+        }
+
+        function checkM2() {
+            const val = parseFloat(document.getElementById('m2-input').value);
+            const fb = document.getElementById('m2-feedback');
+            fb.classList.remove('hidden');
+            if (val === 4) {
+                fb.className = 'mt-3 p-3 rounded-lg text-xs border bg-emerald-50 border-emerald-300 text-emerald-900';
+                fb.innerHTML = '<strong>Benar.</strong> b² = 5² − 3² = 25 − 9 = 16. Jadi, tinggi dinding adalah <strong>4 meter</strong>.';
+            } else {
+                fb.className = 'mt-3 p-3 rounded-lg text-xs border bg-amber-50 border-amber-300 text-amber-900';
+                fb.innerHTML = 'Belum tepat. Karena sisi miring (tangga) sudah diketahui, gunakan pengurangan: b² = 5² − 3² = 25 − 9.';
+            }
+        }
+
+        // Pertemuan 3: Cek Stasiun 1
+        function checkM3() {
+            const val = parseFloat(document.getElementById('m3-input').value);
+            const fb = document.getElementById('m3-feedback');
+            fb.classList.remove('hidden');
+            if (val === 5) {
+                fb.className = 'mt-3 p-3 rounded-lg text-xs border bg-emerald-50 border-emerald-300 text-emerald-900';
+                fb.innerHTML = '<strong>Benar.</strong> Selisih x adalah 3 satuan, selisih y adalah 4 satuan. Maka c = √(3² + 4²) = <strong>5 satuan</strong>.';
+            } else {
+                fb.className = 'mt-3 p-3 rounded-lg text-xs border bg-amber-50 border-amber-300 text-amber-900';
+                fb.innerHTML = 'Belum tepat. Gunakan jarak mendatar a = 3 dan jarak tegak b = 4 pada rumus c² = a² + b².';
+            }
+        }
+
+        // Pewaktu Visual Tanpa Suara (15 Menit)
+        let totalSeconds = 15 * 60;
+        let remainingSeconds = totalSeconds;
+        let timerInterval = null;
+
+        function updateTimerUI() {
+            const mins = Math.floor(remainingSeconds / 60).toString().padStart(2, '0');
+            const secs = (remainingSeconds % 60).toString().padStart(2, '0');
+            document.getElementById('timer-display').textContent = `${mins}:${secs}`;
+            document.getElementById('timer-bar').style.width = `${(remainingSeconds / totalSeconds) * 100}%`;
+        }
+
+        function startTimer() {
+            if (timerInterval) return;
+            timerInterval = setInterval(() => {
+                if (remainingSeconds > 0) {
+                    remainingSeconds--;
+                    updateTimerUI();
+                } else {
+                    clearInterval(timerInterval);
+                    timerInterval = null;
+                }
+            }, 1000);
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            remainingSeconds = totalSeconds;
+            updateTimerUI();
+        }
+
+        // Refleksi Footer
+        function setReflection(status) {
+            const el = document.getElementById('reflection-status');
+            if (status === 'paham') {
+                el.textContent = 'Status: Paham dan siap lanjut.';
+                el.className = 'text-xs text-emerald-700 font-semibold';
+            } else {
+                el.textContent = 'Status: Memerlukan bantuan gambar.';
+                el.className = 'text-xs text-amber-700 font-semibold';
+            }
+        }
+    </script>
+</body>
+</html>
